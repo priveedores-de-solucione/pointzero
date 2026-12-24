@@ -1,4 +1,4 @@
-from app.routers import admin, applications, auth, cohorts, events, files, introductions, investors, mentors, mentorship, messages, milestones, notifications, partners, programs, resources, search, startups
+from app.routers import admin, applications, auth, cohorts, contact, events, files, introductions, investors, mentors, mentorship, messages, milestones, notifications, partners, programs, resources, search, startups
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -58,6 +58,7 @@ app.include_router(introductions.router, prefix=API)   # after investors.introdu
 app.include_router(mentorship.router, prefix=API)
 app.include_router(users.router, prefix=API)
 app.include_router(notifications.admin_router, prefix=API)
+app.include_router(contact.router, prefix=API)
 
 @app.get("/health")
 def health():

@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     RESEND_API_KEY: str = ""
     # The domain here must be verified in Resend.
     EMAIL_FROM: str = "Point Zero <notifications@frompointzero.com>"
+    # Where messages from the site's contact form are delivered.
+    CONTACT_EMAIL: str = "buildatpointzero@gmail.com"
 
 
 settings = Settings()

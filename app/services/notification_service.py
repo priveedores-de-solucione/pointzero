@@ -1,9 +1,12 @@
+import logging
 from typing import Optional
 
 from app.core.exceptions import AppError
 from app.core.supabase import supabase
 from app.repositories.notification_repository import NotificationRepository
 from app.services.email_service import send_email
+
+logger = logging.getLogger("pointzero.email")
 
 notifications = NotificationRepository()
 
@@ -44,9 +47,13 @@ def broadcast(title: str, message: str, role: Optional[str] = None,
         supabase.table("pz_notifications").insert(rows[i:i + BATCH]).execute()
 
     if email_too:
-        muted = {r["user_id"] for r in supabase.table("pz_notification_preferences").select("user_id")
-                 .eq("email_notifications", False).execute().data}
-        for r in recipients:
-            if r["id"] not in muted:
-                send_email(r["email"], title, message)
+        # The notifications are already saved, so failing here would make an admin retry and send duplicates.
+        try:
+            muted = {r["user_id"] for r in supabase.table("pz_notification_preferences").select("user_id")
+                     .eq("email_notifications", False).execute().data}
+            for r in recipients:
+                if r["id"] not in muted:
+                    send_email(r["email"], title, message)
+        except Exception:
+            logger.exception("Broadcast saved, but its emails could not be queued")
     return len(recipients)

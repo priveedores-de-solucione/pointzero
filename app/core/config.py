@@ -8,5 +8,10 @@ class Settings(BaseSettings):
     SUPABASE_SERVICE_ROLE_KEY: str
     FRONTEND_URL: str = "http://localhost:3000"
 
+    # Email (Resend). Without a key, emails are skipped and everything else still works.
+    RESEND_API_KEY: str = ""
+    # The domain here must be verified in Resend.
+    EMAIL_FROM: str = "Point Zero <notifications@frompointzero.com>"
+
 
 settings = Settings()

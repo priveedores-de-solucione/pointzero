@@ -1,4 +1,5 @@
 import html
+import logging
 import re
 import secrets
 from app.services.email_service import send_email
@@ -6,6 +7,8 @@ from datetime import datetime, timezone
 from typing import Any
 
 from app.core.supabase import supabase
+
+logger = logging.getLogger("pointzero.email")
 
 
 def now_utc() -> str:
@@ -58,7 +61,7 @@ def _email_user(user_id: str, title: str, message: str):
             return
         send_email(profile[0]["email"], title, message)
     except Exception:
-        pass  # email must never break the request
+        logger.exception("Could not prepare a notification email")  # email must never break the request
 
 
 def slugify(text: str) -> str:
